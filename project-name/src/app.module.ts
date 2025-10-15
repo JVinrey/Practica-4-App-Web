@@ -12,13 +12,19 @@ import { Proveedor } from './proveedor/entities/proveedor.entity';
 import { Ubicacion } from './ubicacion/entities/ubicacion.entity';
 import { Categoria } from './categoria/entities/categoria.entity';
 import { UsersModule } from './users/users.module';
+import { ReservaModule } from './reserva/reserva.module';
+import { PagoModule } from './pago/pago.module';
+import { Reserva } from './reserva/entities/reserva.entity';
+import { Pago } from './pago/entities/pago.entity';
+import { ReservaServicioModule } from './reserva-servicio/reserva-servicio.module';
+import { ServicioModule } from './servicio/servicio.module';
 
 @Module({
   imports: [
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'mi-base-de-datos.sqlite',
-      entities: [User, Cliente, Proveedor, Ubicacion, Categoria],
+      entities: [User, Cliente, Proveedor, Ubicacion, Categoria, Reserva, Pago],
       synchronize: true,
     }),
     UsersModule,
@@ -26,6 +32,10 @@ import { UsersModule } from './users/users.module';
     ProveedorModule,
     UbicacionModule,
     CategoriaModule,
+    ReservaModule,
+    PagoModule,
+    ReservaServicioModule,
+    ServicioModule,
   ],
   controllers: [AppController],
   providers: [AppService],

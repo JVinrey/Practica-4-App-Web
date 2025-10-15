@@ -1,4 +1,5 @@
-import { PrimaryGeneratedColumn, Column, Entity } from "typeorm";
+import { Servicio } from "src/servicio/entities/servicio.entity";
+import { PrimaryGeneratedColumn, Column, Entity, OneToMany } from "typeorm";
 
 @Entity()
 export class Categoria {
@@ -10,4 +11,7 @@ export class Categoria {
 
     @Column()
     descripcion: string;
+
+    @OneToMany(() => Servicio, (servicio) => servicio.categoria )
+    servicio: Servicio
 }

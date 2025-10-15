@@ -1,6 +1,7 @@
-import { Column, PrimaryGeneratedColumn, Entity, OneToOne, ManyToOne, JoinColumn } from "typeorm";
+import { Column, PrimaryGeneratedColumn, Entity, OneToOne, ManyToOne, JoinColumn, OneToMany } from "typeorm";
 import { User } from "src/users/entities/user.entity";
 import { Ubicacion } from "src/ubicacion/entities/ubicacion.entity";
+import { Reserva } from "src/reserva/entities/reserva.entity";
 
 @Entity()
 export class Cliente {
@@ -17,4 +18,7 @@ export class Cliente {
 
     @ManyToOne(() => Ubicacion, (ubicacion) => ubicacion.cliente)
     ubicacion: Ubicacion;
+
+    @OneToMany(() => Reserva, (reserva) => reserva.cliente )
+    reserva : Reserva
 }
